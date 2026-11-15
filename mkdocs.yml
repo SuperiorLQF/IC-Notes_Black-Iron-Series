@@ -1,5 +1,5 @@
 site_name: IC 102
-site_description: 数字 IC 学习笔记与实践。101 常用来表示入门；IC 102 寓意在入门之后继续前进，不要永远停留在入门。
+site_description: 数字 IC 学习笔记与实践。101 常用来表示入门；IC 102 寓意：始于入门，持续深入。
 nav:
   - 介绍: index.md
   - 语法章:
