@@ -1307,6 +1307,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        粘贴诊断
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1419,6 +1430,8 @@
 <div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>node<span class="w"> </span>tests/table-editor.browser.cjs
 </code></pre></div></td></tr></table></div>
 <p>可用 <code>CHROMIUM_PATH</code> 指定浏览器路径。测试包含真实系统剪贴板、局部文字格式和换行、四向填充、数列步长、复制模式、取消、合并保护、撤销重做、源文同步，以及原有表格编辑功能。</p>
+<h2 id="_6">粘贴诊断<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>重现粘贴问题后，点击页首 <strong>粘贴诊断</strong>，再点 <strong>复制诊断报告</strong>。报告包含版本、浏览器、最近一次粘贴收到的纯文本和 HTML、粘贴前后的单元格内容及输入事件。仅在当前页面内存中保存，不自动上传；关闭页面后丢弃。复制分享前可检查、替换敏感文字。每个内容字段最多记录 20,000 字符，超过时会标注截断。</p>
 
 
 
