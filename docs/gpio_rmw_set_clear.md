@@ -12,7 +12,7 @@ GPIO_VAL |= gpio_set_mask;
 GPIO_VAL &= ~gpio_clr_mask;
 ~~~
 
-如果 \`GPIO_VAL\` 映射到 memory-mapped I/O（MMIO）寄存器，这两种复合赋值在语义上都包含三个步骤：
+如果 `GPIO_VAL` 映射到 memory-mapped I/O（MMIO）寄存器，这两种复合赋值在语义上都包含三个步骤：
 
 1. **Read**：读取寄存器原值。
 2. **Modify**：与 mask 进行按位 OR 或 AND。
@@ -34,7 +34,7 @@ GPIO_VAL = tmp;
 
 这就是 **Read-Modify-Write（RMW，读-改-写）**。
 
-因此，虽然 C/C++ 源码中只写了一行 \`|=\` 或 \`&=\`，但它并不代表硬件只对目标 bit 执行了一次写操作。对于常见的 MMIO 实现，通常需要读取原值、计算后再写回；具体指令序列取决于处理器和编译器。
+因此，虽然 C/C++ 源码中只写了一行 `|=` 或 `&=`，但它并不代表硬件只对目标 bit 执行了一次写操作。对于常见的 MMIO 实现，通常需要读取原值、计算后再写回；具体指令序列取决于处理器和编译器。
 
 ## 2. RMW 竞争：主程序与中断同时修改不同 bit
 
@@ -62,12 +62,12 @@ GPIO_VAL |= (1U << 7);
 
 | 时刻 | 执行主体 | 操作 | 结果 |
 |---|---|---|---|
-| T0 | Main | 读取 GPIO_VAL | 读到 \`0000_0000\`，保存到临时值 |
+| T0 | Main | 读取 GPIO_VAL | 读到 `0000_0000`，保存到临时值 |
 | T1 | ISR | 中断打断 Main | Main 暂停 |
-| T2 | ISR | 读取 GPIO_VAL | 读到 \`0000_0000\` |
-| T3 | ISR | OR bit[7]，写回寄存器 | \`1000_0000\` |
-| T4 | Main | 中断返回，继续使用之前读取的值 | 临时值仍是 \`0000_0000\` |
-| T5 | Main | OR bit[0]，写回整个寄存器 | \`0000_0001\` |
+| T2 | ISR | 读取 GPIO_VAL | 读到 `0000_0000` |
+| T3 | ISR | OR bit[7]，写回寄存器 | `1000_0000` |
+| T4 | Main | 中断返回，继续使用之前读取的值 | 临时值仍是 `0000_0000` |
+| T5 | Main | OR bit[0]，写回整个寄存器 | `0000_0001` |
 
 最终结果：
 
@@ -86,9 +86,9 @@ GPIO_VAL |= (1U << 7);
 
 | 寄存器 | 操作语义 | 软件操作 |
 |---|---|---|
-| GPIO_STA | 读取当前状态 | \`value = GPIO_STA;\` |
-| GPIO_SET / GPIO_EN | 写 1：对应 bit 置 1；写 0：不影响 | \`GPIO_SET = mask;\` |
-| GPIO_CLR | 写 1：对应 bit 清 0；写 0：不影响 | \`GPIO_CLR = mask;\` |
+| GPIO_STA | 读取当前状态 | `value = GPIO_STA;` |
+| GPIO_SET / GPIO_EN | 写 1：对应 bit 置 1；写 0：不影响 | `GPIO_SET = mask;` |
+| GPIO_CLR | 写 1：对应 bit 清 0；写 0：不影响 | `GPIO_CLR = mask;` |
 
 软件操作示例：
 
@@ -124,8 +124,8 @@ end
 
 | 对比项 | 软件 Mask（RMW） | 硬件 SET/CLR |
 |---|---|---|
-| 置位 | \`REG |= mask\` | \`REG_SET = mask\` |
-| 清零 | \`REG &= ~mask\` | \`REG_CLR = mask\` |
+| 置位 | `REG |= mask` | `REG_SET = mask` |
+| 清零 | `REG &= ~mask` | `REG_CLR = mask` |
 | 软件是否需要先读原值 | 需要 | 不需要 |
 | 典型访问过程 | 读、计算、写 | 写入命令 mask |
 | 未选中 bit 的保留 | 软件依赖读到的原值 | 硬件更新逻辑负责保留 |
@@ -134,10 +134,10 @@ end
 
 ## 5. 真实例子：STM32 GPIO 的 BSRR
 
-STM32 的许多系列提供 \`BSRR\`（Bit Set/Reset Register）：
+STM32 的许多系列提供 `BSRR`（Bit Set/Reset Register）：
 
-- \`BSRR[15:0]\`：写 1，将对应 GPIO 输出位置位。
-- \`BSRR[31:16]\`：写 1，将对应 GPIO 输出位清零。
+- `BSRR[15:0]`：写 1，将对应 GPIO 输出位置位。
+- `BSRR[31:16]`：写 1，将对应 GPIO 输出位清零。
 - 写 0 不影响对应 bit。
 
 例如：
@@ -161,7 +161,7 @@ GPIOx->BSRR = (1U << (2 + 16));
 
 需要注意：
 
-1. \`volatile\` 主要约束编译器对访问的优化，不会自动把 \`REG |= mask\` 变成原子操作。
+1. `volatile` 主要约束编译器对访问的优化，不会自动把 `REG |= mask` 变成原子操作。
 2. 硬件 SET/CLR 可以避免软件旧值整字回写造成的覆盖，但不代表所有并发情形都自动安全。
 3. 当软件 SET/CLR 与硬件事件可能同周期发生时，RTL 仍然需要明确优先级或冲突处理规则。
 
