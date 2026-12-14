@@ -16,6 +16,8 @@ nav:
   - 基础模块章:
     - LFSR: lfsr.md
     - 波前分配器: wavefront_allocator.md
+  - 寄存器设计章:
+    - GPIO 按位更新：软件 RMW 与硬件 SET/CLR: gpio_rmw_set_clear.md
   - EDA工具章:
     - Verdi-TCL: verdi_tcl.md
     - NeoVim: nvim.md
@@ -41,8 +43,8 @@ theme:
     - content.code.copy #代码复制
     - content.code.annotate # 代码注释
     - codehilite
-    - search.suggest # 搜索输入一些字母时推荐补全整个单词
-    - search.highlight # 搜索出的文章关键词加入高亮
+    - search.suggest #搜索输入一些字母时推荐补全整个单词
+    - search.highlight #搜索出的文章关键词加入高亮
 
 extra_css:
   - stylesheets/extra.css #用户自定义的markdown高亮扩展
@@ -73,11 +75,3 @@ markdown_extensions:
 extra: 
   fonts:
     - href: https://fonts.googleapis.com/icon?family=Material+Icons
-
-
-
-
-
-
-
-
